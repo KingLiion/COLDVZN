@@ -1,334 +1,63 @@
-import { motion } from "motion/react";
-import { useState } from "react";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
-
-// Bilder optimiert für keine Lücken
-const photographyImages = [
-  // New Row 1: 2 horizontal images
-  {
-    url: "/assets/skyline_farbe-2.jpg",
-    title: "NewYork Skyline 1",
-    category: "Architecture",
-    orientation: "horizontal",
-  },
-  {
-    url: "/assets/skyline_farbe-8.jpg",
-    title: "NewYork Skyline 2",
-    category: "Architecture",
-    orientation: "horizontal",
-  },
-  // New Row 2: 2 horizontal images
-  {
-    url: "https://lh3.googleusercontent.com/d/1Yvf59uI-ZyqS1vD0mvkxOAlvqj6P7FK2",
-    title: "New Horizontal 3",
-    category: "Landscape",
-    orientation: "horizontal",
-  },
-  {
-    url: "https://lh3.googleusercontent.com/d/1bcL1zcVpkHWgjpTRterwUdDqSpGJ9xc4",
-    title: "New Horizontal 4",
-    category: "Architecture",
-    orientation: "horizontal",
-  },
-  // Row 1: 4 vertical images
-  {
-    url: "https://lh3.googleusercontent.com/d/1bSsMhHzKJGfPp-bXVv4ehGGvFobOBO97",
-    title: "Neroberg",
-    category: "Architecture",
-    orientation: "vertical",
-  },
-  {
-    url: "https://lh3.googleusercontent.com/d/1ImVb1zVINpGPH9moxhwKJjbbetvcdI5B",
-    title: "Waterfall",
-    category: "Landscape",
-    orientation: "vertical",
-  },
-  {
-    url: "https://lh3.googleusercontent.com/d/1N5gLl19fRERAIciBBUWrwcE8D1ARUnsD",
-    title: "German Beach",
-    category: "Nature",
-    orientation: "vertical",
-  },
-  {
-    url: "https://lh3.googleusercontent.com/d/19FeM1Tf9VoROxwZkSSsJOg3m6-AhHgQs",
-    title: "Bee",
-    category: "Nature",
-    orientation: "vertical",
-  },
-  // Row 2: First 2 horizontal images from old Row 2
-  {
-    url: "https://lh3.googleusercontent.com/d/1bVYNychp_7EU5I_H6zCE9KcUgDWpzyIG",
-    title: "Louvre",
-    category: "Architecture",
-    orientation: "horizontal",
-  },
-  {
-    url: "https://lh3.googleusercontent.com/d/1TVltU7xRcgmSuEpCtmAQFzz-JKEDosG6",
-    title: "Golden Hour",
-    category: "Nature",
-    orientation: "horizontal",
-  },
-  // Row 3: Last 2 horizontal images from old Row 2
-  {
-    url: "https://lh3.googleusercontent.com/d/1Yvf59uI-ZyqS1vD0mvkxOAlvqj6P7FK2",
-    title: "Magic Parc",
-    category: "Landscape",
-    orientation: "horizontal",
-  },
-  {
-    url: "https://lh3.googleusercontent.com/d/1bcL1zcVpkHWgjpTRterwUdDqSpGJ9xc4",
-    title: "Train Lines",
-    category: "Architecture",
-    orientation: "horizontal",
-  },
-  // Row 4: 4 vertical images (formerly old Row 3)
-  {
-    url: "https://lh3.googleusercontent.com/d/1i6vNeLnUVMnvWm9J2W23ZbGbLjDM9gi_",
-    title: "SOS",
-    category: "City",
-    orientation: "vertical",
-  },
-  {
-    url: "https://lh3.googleusercontent.com/d/1mb5mSRnFnF_DXuZJqKe6jj6usHn7VRI8",
-    title: "Tower View",
-    category: "City",
-    orientation: "vertical",
-  },
-  {
-    url: "https://lh3.googleusercontent.com/d/11Ivgtwm8bCG4GRwcorXskCSfNBg1Ng1X",
-    title: "Brooklyn Bridge",
-    category: "Architecture",
-    orientation: "vertical",
-  },
-  {
-    url: "https://lh3.googleusercontent.com/d/1axpn6rl36m7Jt76of-rJ1rbNkx_566rF",
-    title: "Bella",
-    category: "Portrait",
-    orientation: "vertical",
-  },
-  // Row 5: First 2 horizontal images from old Row 4
-  {
-    url: "https://lh3.googleusercontent.com/d/1bgoZd3_VHzVsZG_1Na23Pes01grnLtUw",
-    title: "Subway Hamburg",
-    category: "Architecture",
-    orientation: "horizontal",
-  },
-  {
-    url: "https://lh3.googleusercontent.com/d/1BW79ypsJeH-4_wANwQfiIOlfR31WHDBC",
-    title: "Manhatten",
-    category: "City",
-    orientation: "horizontal",
-  },
-  // Row 6: Last 2 horizontal images from old Row 4
-  {
-    url: "https://lh3.googleusercontent.com/d/19rQBQ4VA4yZhcY9Ux_r5onBaQoRei1b9",
-    title: "Manhatten Bridge",
-    category: "Architecture",
-    orientation: "horizontal",
-  },
-  {
-    url: "https://lh3.googleusercontent.com/d/1ccZPkQkigWzduUFh8I8uwOCHqh_jHkcH",
-    title: "Cherry flowers",
-    category: "Nature",
-    orientation: "horizontal",
-  },
-];
+import { useState, type CSSProperties } from 'react';
+import { ArrowUpRight, Grid3X3, LayoutDashboard } from 'lucide-react';
+import { categories, photos, portfolioPhotos } from '../photography';
+import { ImageStage, useImageStage } from './ImageStage';
 
 export function Photography() {
-  const [selectedImage, setSelectedImage] = useState<
-    number | null
-  >(null);
+  const [filter, setFilter] = useState('');
+  const [collage, setCollage] = useState(true);
+  const selection = filter ? photos.filter(photo => photo.category === filter) : photos;
+  const stage = useImageStage(selection.length);
+  const active = selection[stage.carousel.current];
+  const curated = collage && !filter;
+  const start = curated ? portfolioPhotos.length : 0;
 
-  const handlePrevious = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (selectedImage !== null) {
-      setSelectedImage(
-        (selectedImage - 1 + photographyImages.length) %
-        photographyImages.length,
-      );
-    }
-  };
+  function changeCategory(value: string) {
+    stage.carousel.pause();
+    stage.carousel.select(0);
+    stage.setFit(false);
+    setFilter(value);
+  }
 
-  const handleNext = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (selectedImage !== null) {
-      setSelectedImage(
-        (selectedImage + 1) % photographyImages.length,
-      );
-    }
-  };
-
-  const renderImageCard = (
-    image: (typeof photographyImages)[0],
-    globalIndex: number,
-  ) => {
-    const [isHovered, setIsHovered] = useState(false);
-
-    return (
-      <motion.div
-        key={globalIndex}
-        initial={{ opacity: 0, scale: 0.9 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{
-          duration: 0.5,
-          delay: (globalIndex % 4) * 0.05,
-        }}
-        onClick={() => setSelectedImage(globalIndex)}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        className="group relative rounded-xl overflow-hidden cursor-pointer bg-zinc-900"
-        style={{
-          aspectRatio:
-            image.orientation === "vertical" ? "9/16" : "16/9",
-          gridColumn:
-            image.orientation === "horizontal" ? "span 2 / span 2" : "span 1 / span 1"
-        }}
-      >
-        {/* Image */}
-        <img
-          src={image.url}
-          alt={image.title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-        />
-
-        {/* Overlay on hover */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-            <span className="inline-block px-2 py-1 rounded-md bg-ice-400/20 border border-ice-400/30 text-ice-400 text-xs mb-2">
-              {image.category}
-            </span>
-            <h3
-              className="text-white"
-              style={{ fontSize: "clamp(0.9rem, 2vw, 1.1rem)" }}
-            >
-              {image.title}
-            </h3>
-          </div>
-        </div>
-
-        {/* Einheitlicher eisiger blau-türkiser Rahmen - breiter beim Hover */}
-        <div className="absolute inset-0 rounded-xl pointer-events-none overflow-hidden">
-          <div
-            className="absolute inset-0 rounded-xl transition-all duration-300"
-            style={{
-              border: isHovered ? '3px solid rgba(100, 210, 255, 0.8)' : '1px solid rgba(255, 255, 255, 0.1)',
-              boxShadow: isHovered
-                ? '0 0 40px rgba(100, 210, 255, 0.7), 0 0 80px rgba(30, 200, 255, 0.5), inset 0 0 30px rgba(100, 210, 255, 0.2)'
-                : 'none',
-            }}
-          />
-        </div>
-      </motion.div>
-    );
-  };
+  const tiles = selection.map((photo, index) => (
+    <button type="button" className="photo-card" key={photo.source}
+      style={{ '--slot': 'abcdefghi'[index % 9] } as CSSProperties}
+      onClick={() => stage.choose(index)} aria-label={photo.title}>
+      <img src={photo.preview} alt={photo.title} loading="lazy" decoding="async" />
+      <span className="photo-caption">
+        <span>{photo.category && <small>{photo.category}</small>}{photo.title}</span>
+        <ArrowUpRight size={22} />
+      </span>
+    </button>
+  ));
 
   return (
-    <section
-      id="photography"
-      className="relative min-h-screen bg-black py-32 px-4 md:px-6"
-    >
-      <div className="relative max-w-7xl mx-auto">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12 md:mb-16"
-        >
-          <h2
-            className="mb-4 bg-gradient-to-r from-ice-200 via-ice-400 to-ice-200 bg-clip-text text-transparent"
-            style={{ fontSize: 'clamp(2.5rem, 6vw, 4rem)' }}
-          >
-            Photography
-          </h2>
-          <p className="text-white/70 max-w-2xl mx-auto">
-            Capturing moments through the lens - a collection of
-            my photographic work
-          </p>
-        </motion.div>
-
-        {/* Responsive Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-          {photographyImages.map((image, index) => renderImageCard(image, index))}
+    <section id="photography" className="photo-section" lang="en" aria-labelledby="photo-heading">
+      <ImageStage stage={stage} source={active.source} caption={active.title} />
+      <div className="photo-toolbar wrap">
+        <div className="photo-filters" role="group" aria-label="Photo category">
+          {['', ...categories].map(category => (
+            <button type="button" key={category} aria-pressed={filter === category}
+              onClick={() => changeCategory(category)}>{category || 'All'}</button>
+          ))}
+        </div>
+        <span className="photo-count" aria-live="polite">{selection.length} {selection.length === 1 ? 'photo' : 'photos'}</span>
+        <div className="view-switch" role="group" aria-label="Gallery view">
+          <button type="button" aria-label="Collage" title="Collage" aria-pressed={collage}
+            onClick={() => setCollage(true)}><LayoutDashboard size={19} /></button>
+          <button type="button" aria-label="Grid" title="Grid" aria-pressed={!collage}
+            onClick={() => setCollage(false)}><Grid3X3 size={19} /></button>
         </div>
       </div>
-
-      {/* Lightbox Modal */}
-      {selectedImage !== null && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={() => setSelectedImage(null)}
-          className="fixed inset-0 bg-black/95 backdrop-blur-xl z-50 flex items-center justify-center p-4"
-        >
-          {/* Close button */}
-          <button
-            onClick={() => setSelectedImage(null)}
-            className="absolute top-4 right-4 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
-          >
-            <X size={24} />
-          </button>
-
-          {/* Previous button */}
-          <button
-            onClick={handlePrevious}
-            className="absolute left-4 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
-          >
-            <ChevronLeft size={24} />
-          </button>
-
-          {/* Next button */}
-          <button
-            onClick={handleNext}
-            className="absolute right-4 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
-          >
-            <ChevronRight size={24} />
-          </button>
-
-          {/* Image */}
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.3 }}
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-w-6xl w-full"
-          >
-            <div
-              className="relative rounded-2xl overflow-hidden shadow-2xl mx-auto"
-              style={{
-                aspectRatio:
-                  photographyImages[selectedImage]
-                    .orientation === "vertical"
-                    ? "9/16"
-                    : "16/9",
-                maxHeight: "85vh",
-              }}
-            >
-              <img
-                src={photographyImages[selectedImage].url}
-                alt={photographyImages[selectedImage].title}
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            {/* Image info */}
-            <div className="mt-6 text-center">
-              <span className="inline-block px-3 py-1.5 rounded-full bg-ice-400/20 border border-ice-400/30 text-ice-400 text-sm mb-2">
-                {photographyImages[selectedImage].category}
-              </span>
-              <h3 className="text-white text-2xl">
-                {photographyImages[selectedImage].title}
-              </h3>
-              <p className="text-white/50 mt-2">
-                {selectedImage + 1} / {photographyImages.length}
-              </p>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
+      <div className="photo-wall" key={(collage ? 'collage-' : 'grid-') + filter}>
+        {curated && <>
+          <div className="photo-layout city-set">{tiles.slice(0, 9)}</div>
+          <div className="photo-layout travel-set">{tiles.slice(9, start)}</div>
+        </>}
+        {tiles.length > start && (
+          <div className={collage ? 'photo-masonry' : 'photo-grid'}>{tiles.slice(start)}</div>
+        )}
+      </div>
     </section>
   );
 }

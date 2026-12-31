@@ -1,0 +1,138 @@
+main > section[tabindex="-1"]:focus, article[tabindex="-1"]:focus, footer[tabindex="-1"]:focus { outline: none; }
+.site-menu {
+  position: fixed;
+  z-index: 100;
+  top: 24px;
+  inset-inline: 0;
+  width: max-content;
+  margin-inline: auto;
+  color: #d3dae0;
+}
+.nav-burger { display: none; }
+.nav-links, .project-links {
+  background: #10171ed9;
+  border: 1px solid #ffffff24;
+  backdrop-filter: blur(28px) saturate(135%);
+  box-shadow: 0 8px 36px #0007, inset 0 1px 1px #ffffff20;
+}
+.nav-links {
+  border-radius: 50px;
+  padding: 8px;
+  display: flex;
+  gap: 4px;
+}
+.nav-links > li { position: relative; }
+.nav-link, .project-links a { display: flex; align-items: center; gap: 7px; font-weight: 500; }
+.nav-link { padding: 10px clamp(13px, 1.5vw, 22px); border-radius: 40px; position: relative; }
+.nav-link:hover, .nav-link[aria-expanded=true] { color: white; }
+.nav-link svg { transition: transform .25s; }
+.nav-link[aria-expanded=true] svg { transform: rotate(180deg); }
+.nav-current > .nav-link { color: #00131c; }
+.nav-highlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 40px;
+  background: linear-gradient(#d4f8ff, #64d2ff 40%, #1ec8ff);
+  box-shadow: 0 2px 12px #64d2ff99, inset 0 1px 0 #ffffff80, 0 0 28px #64d2ff4d;
+}
+.project-links:not([hidden]) {
+  position: fixed;
+  top: 98px;
+  inset-inline: 0;
+  margin: auto;
+  width: min(670px, 93vw);
+  max-height: calc(100dvh - 116px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 24px;
+  padding: 12px 20px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  background: #080f16f5;
+  animation: caption-in .23s ease;
+}
+.project-links a { padding: 8px 10px; font-size: 15px; gap: 14px; border-radius: 10px; color: #edf6ff; }
+.project-links .project-index {
+  grid-column: 1/-1;
+  justify-content: space-between;
+  padding-block: 10px 15px;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  font-size: 18px;
+}
+.project-links .nav-category {
+  color: var(--ice);
+  font: 600 12px/1.3 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  padding-block: 15px;
+}
+.project-links a:is(:hover, :focus-visible, [aria-current]) { background-color: #77dcff1c; color: var(--ice); }
+.project-links img { width: 58px; height: 36px; border-radius: 5px; object-fit: cover; }
+@media (min-width: 768px) {
+  /* The dropdown stays positioned against the viewport, outside the glass filter. */
+  .nav-links { background: transparent; backdrop-filter: none; }
+  .nav-links::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    backdrop-filter: blur(28px);
+    background-color: rgb(25 30 36 / 75%);
+    pointer-events: none;
+  }
+}
+@media (min-width: 768px) and (max-width: 1000px) {
+  .nav-link { font-size: 14px; }
+}
+@media (max-width: 767px) {
+  html:has(.phone-menu) { overflow: hidden; }
+  .site-menu { top: 14px; left: auto; right: 16px; }
+  .nav-burger {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    backdrop-filter: blur(16px);
+    background: #122734c9;
+    color: white;
+    border: 1px solid #a2dcfa5e;
+    box-shadow: 0 4px 16px #38bdf82b;
+  }
+  .nav-links { display: none; }
+  .phone-menu .nav-links {
+    position: fixed;
+    inset: 0;
+    display: block;
+    padding: 72px 7vw max(40px, env(safe-area-inset-bottom));
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: none;
+    border-radius: 0;
+    background: #04090ef7;
+    animation: halo-in .25s ease;
+  }
+  .nav-highlight { display: none; }
+  .nav-link { font-size: 24px; padding: 14px 0; width: 100%; justify-content: space-between; }
+  .nav-current > .nav-link { color: var(--ice); }
+  .nav-links > li { border-bottom: 1px solid var(--rule); }
+  .project-links:not([hidden]) {
+    position: static;
+    background: none;
+    backdrop-filter: none;
+    display: block;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    max-height: none;
+    padding: 0 0 18px;
+    width: 100%;
+  }
+  .project-links a { padding: 7px 3px; }
+  .project-links .project-index { font-size: 16px; }
+}

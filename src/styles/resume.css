@@ -1,0 +1,120 @@
+#about {
+  padding: clamp(125px, 15svh, 180px) 0 clamp(80px, 9vw, 150px);
+  background: radial-gradient(ellipse at 9% 40%, #0c212e, transparent 56%), linear-gradient(#020506, #060a0e);
+}
+.resume {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  gap: clamp(44px, 7vw, 125px);
+}
+.resume-profile { position: sticky; top: 110px; }
+.resume-portrait {
+  position: relative;
+  height: clamp(380px, 63svh, 780px);
+  isolation: isolate;
+}
+.resume-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 43%;
+  mask-image: linear-gradient(black 58%, transparent);
+}
+.resume-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 46%, #03070b70 72%, #03070b00);
+}
+.resume-portrait div { position: absolute; z-index: 1; bottom: 6%; left: 6%; }
+.resume-portrait p { display: flex; align-items: center; gap: 7px; color: #e3f6ff; font-size: 15px; }
+.resume-portrait svg { color: var(--ice); }
+.resume-portrait h3 {
+  font-size: clamp(38px, 4.3vw, 75px);
+  line-height: 1.05;
+  letter-spacing: -.06em;
+  font-weight: 780;
+  margin-top: 14px;
+}
+.resume span:is(h3 span, h2 span), .resume a:hover { color: var(--ice); }
+.resume-docs { margin-top: 20px; }
+.resume-docs > div, .resume-docs a, .resume a { display: flex; align-items: center; gap: 10px; }
+.resume-docs > div { justify-content: space-between; border-top: 1px solid var(--rule); }
+.resume-docs a { min-height: 52px; font-size: 15px; font-weight: 600; }
+.resume-docs a:first-child { flex: 1; }
+.resume-docs a:last-child { width: 46px; justify-content: center; color: var(--ice); }
+.resume-docs a:last-child:hover { color: white; }
+.resume-docs small { font: 500 11px/1 var(--display); letter-spacing: .1em; color: var(--muted); }
+.resume-body h2 {
+  font-size: clamp(54px, 6vw, 100px);
+  font-weight: 800;
+  letter-spacing: -.068em;
+  line-height: 1.06;
+}
+.resume-body > p { font-size: clamp(16px, 1.3vw, 21px); color: #c1cbd2; line-height: 1.65; margin: 20px 0 32px; }
+.resume-nav { display: flex; gap: clamp(12px, 2.4vw, 40px); border-bottom: 1px solid var(--rule); }
+.resume-nav button { padding: 12px 0; font-weight: 600; color: #9eacb8; font-size: clamp(14px, 1.18vw, 18px); }
+.resume-nav button:hover { color: white; }
+.resume-nav [aria-pressed=true] { color: var(--ice); box-shadow: 0 2px var(--ice); }
+#resume-content { animation: caption-in .35s ease; }
+.career { padding: 0 0 0 6px; margin: 28px 0 0; list-style: none; }
+.career li { position: relative; padding-left: 32px; }
+.career li:not(:last-child)::before {
+  position: absolute;
+  content: '';
+  top: 12px;
+  left: 0;
+  bottom: -12px;
+  border-left: 1px solid #70d7ff47;
+}
+.career button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  margin: 0;
+  padding-bottom: 26px;
+}
+.career button::before {
+  position: absolute;
+  content: '';
+  width: 11px;
+  height: 11px;
+  left: -5px;
+  top: 7px;
+  background: #0c171e;
+  border: 1px solid #82c2df;
+  border-radius: 50%;
+}
+.career button[aria-expanded=true]::before { background: var(--ice); box-shadow: 0 0 15px #38bdf8ab; }
+.career small { display: block; font: 500 14px/1.6 var(--display); letter-spacing: .03em; color: #9daebb; }
+.career strong, .personal h3 { display: block; font-size: clamp(20px, 1.8vw, 32px); line-height: 1.25; letter-spacing: -.04em; font-weight: 700; margin-block: 4px; }
+.career button span span { color: #adb9c4; font-size: 15px; }
+.career button:is([aria-expanded=true], :hover) :is(small, svg), .career button:hover strong { color: var(--ice); }
+.career-detail { padding-bottom: 32px; margin: -14px 0 0; animation: caption-in .32s ease; }
+.career-detail p, .personal p { font-size: 16px; color: #cbd6de; line-height: 1.7; }
+.resume-body a { margin-top: 14px; color: var(--ice); font-size: 15px; font-weight: 650; }
+.resume-body a:hover { color: white; }
+.personal { padding-top: 26px; }
+.personal p { margin: 17px 0; }
+@media (max-width: 950px) {
+  .resume { gap: 32px; }
+  .resume-nav { justify-content: space-between; gap: 6px; }
+}
+@media (max-width: 767px) {
+  #about { padding-block: 75px 58px; }
+  .resume { grid-template-columns: minmax(0, 1fr); gap: 38px; }
+  .resume-profile { position: static; }
+  .resume-portrait { height: min(94vw, 52svh); }
+  .resume-portrait h3 { font-size: min(10vw, 50px); }
+  .resume-body h2 { font-size: 45px; }
+  .resume-body > p { margin-block: 12px 18px; }
+  .resume-docs { margin-top: 8px; }
+  .resume-docs a { min-height: 45px; }
+  .resume-nav button { font-size: clamp(12px, 3.45vw, 16px); }
+  .career li { padding-left: 23px; }
+  .career button span span { font-size: 14px; }
+}

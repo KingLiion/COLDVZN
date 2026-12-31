@@ -1,42 +1,44 @@
+import { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Navigation } from './components/Navigation';
 import { Hero } from './components/Hero';
+import { Gallery3D } from './components/Gallery3D';
 import { TechStack } from './components/TechStack';
 import { Projects } from './components/Projects';
-import { GraphicDesign } from './components/GraphicDesign';
 import { Photography } from './components/Photography';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
-import { Snowfall } from './components/Snowfall';
+import { ModelViewer } from './components/MediaViewer';
+import { graphicDesignProjects, threeDProjects } from './projects';
+import './index.css';
+import './styles/portfolio.css';
+import './styles/articles.css';
+import './styles/gallery.css';
+import './styles/navigation.css';
+import './styles/resume.css';
 
 export default function App() {
+  const [modelOpen, setModelOpen] = useState(false);
+  const openModel = () => setModelOpen(true);
+  const [interactive, setInteractive] = useState<boolean>();
+
   return (
-    <div className="bg-black overflow-x-hidden">
-      {/* Dezenter Schneien-Effekt */}
-      <Snowfall />
-
+    <MotionConfig reducedMotion="user">
       <Navigation />
-      <Hero />
-
-      <TechStack />
-
-      {/* Reduzierter Abstand zwischen Sektionen */}
-      <div className="-mt-32">
-        <Projects />
-      </div>
-
-      <GraphicDesign />
-      <Photography />
-      <About />
+      <main>
+        <Hero interactive={interactive} onReady={setInteractive}
+          onOpen={openModel} />
+        <Gallery3D />
+        <TechStack />
+        <Projects id="3d-projects" title="3D Projects" projects={threeDProjects}
+          subtitle="Featured case studies of my 3D design work" onOpen={openModel} />
+        <Projects id="graphic-design" title="Graphic Design" projects={graphicDesignProjects}
+          subtitle="Brand identities and visual communication projects" onOpen={openModel} />
+        <Photography />
+        <About />
+      </main>
       <Contact />
-
-      {/* Footer */}
-      <footer className="bg-black border-t border-white/10 py-12 px-6">
-        <div className="max-w-7xl mx-auto text-center">
-          <p className="text-white/40">
-            © 2025 Leon Kaltenschnee. All rights reserved.
-          </p>
-        </div>
-      </footer>
-    </div>
+      {modelOpen && <ModelViewer onClose={() => setModelOpen(false)} />}
+    </MotionConfig>
   );
 }

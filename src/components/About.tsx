@@ -1,335 +1,153 @@
-import { motion } from 'motion/react';
-import { Sparkles, Layers, Palette, Camera, Code, Briefcase, GraduationCap, Download, FileText } from 'lucide-react';
+import { useId, useState } from 'react';
+import { ArrowDownToLine, ArrowUpRight, MapPin, Minus, Plus } from 'lucide-react';
 
-// ⭐ HIER KANNST DU DEINE SKILLS/FERTIGKEITEN ANPASSEN
-const skills = [
-  { icon: Layers, category: '3D Design', items: ['Blender', '3ds Max', 'Substance Tools', 'ZBrush', 'Unreal Engine'] },
-  { icon: Palette, category: 'Graphic Design', items: ['Illustrator', 'Photoshop', 'Canva', 'Figma'] },
-  { icon: Camera, category: 'Photography', items: ['Landscape', 'Architecture', 'Street'] },
-  { icon: Code, category: 'Development', items: ['React', 'Three.js', 'WebGL', 'GLSL'] },
+interface Entry {
+  date?: string;
+  title: string;
+  place: string;
+  detail: string;
+  link?: [string, string];
+}
+
+const experience: Entry[] = [
+  {
+    date: '03/2025', title: 'VR Operator', place: 'Miniatur Wunderland · Hamburg',
+    detail: 'Ich betreue die Gäste bei ihren VR-Erlebnissen, warte die Technik und übernehme die Tagesleitung.',
+  },
+  {
+    date: '10/2024 – 01/2025', title: '3D Artist', place: 'VBS Digital GmbH · Wiesbaden',
+    detail: 'Bei VBS Digital habe ich 3D-Visualisierungen und Renderings erstellt sowie Animationen und Grafiken gestaltet.',
+  },
+  {
+    date: '2023 – 2024', title: 'Praktikum im 3D-Design', place: 'Rückwand24',
+    detail: 'Für Kundenprojekte habe ich Designs entwickelt und Produkte in unterschiedlichen Wohnräumen visualisiert.',
+  },
+  {
+    date: '09/2021 – 04/2022', title: 'Produktentwicklung', place: 'BeerBaller GmbH · Darmstadt',
+    detail: 'Von der ersten Spielidee bis zur fertigen Verpackung habe ich zwei Produkte mitentwickelt und die Logos und das Spieldesign gestaltet.',
+    link: ['BuzzCups ansehen', '#buzz-cups'],
+  },
+  {
+    date: '01/2017', title: 'Verlagspraktikum', place: 'Flummi Verlag · Wiesbaden',
+    detail: 'Im Verlag habe ich Texte geschrieben, Seiten gestaltet und Logos entworfen.',
+  },
 ];
 
-// ⭐ HIER KANNST DU DEINEN BERUFSWEG ANPASSEN
-const careerPath = [
+const education: Entry[] = [
   {
-    type: 'work',
-    year: '2023 - 2024',
-    title: 'Praktikum',
-    company: 'Rückwand24',
-    description: '3D-Visualisierungen und Design für Kundenprojekte',
+    date: '06/2023', title: 'Bachelor of Arts (Hons.)', place: 'SAE Institut · Frankfurt am Main',
+    detail: 'Game Art und 3D Animation. Im Studium habe ich meine gestalterischen Techniken vertieft und gelernt, Projekte zu planen, Zielgruppen zu analysieren und Geschäftskonzepte zu entwickeln.',
   },
   {
-    type: 'work',
-    year: '2021 - 2022',
-    title: 'Produktdesigner & Entwickler',
-    company: 'BeerBaller',
-    description: 'Entwicklung von zwei innovativen Produkten von Konzept bis Fertigstellung',
+    date: '09/2021', title: 'Diploma', place: 'SAE Institut · Frankfurt am Main',
+    detail: 'Game Art und 3D Animation. Neben den Grundlagen der Gestaltung habe ich mich mit Modellierung, Rigging, Animation und Licht in Echtzeitumgebungen beschäftigt.',
+  },
+  {
+    date: '2019', title: 'Abitur', place: 'Gymnasium',
+    detail: 'Während der Schulzeit habe ich eine Ausbildung zum Mediator absolviert. Diese Erfahrung hilft mir, bei Konflikten im Team gemeinsam Lösungen zu finden.',
   },
 ];
 
-// ⭐ HIER KANNST DU DEINEN BILDUNGSWEG ANPASSEN
-const educationPath = [
+const skills: Entry[] = [
   {
-    type: 'education',
-    year: '2019 - 2022',
-    title: 'Bachelor of Arts',
-    company: 'SAE Institut Frankfurt',
-    description: 'Game Art & 3D Animation',
+    title: '3D Design', place: 'Blender, 3ds Max, Maya, ZBrush, Substance 3D, Unreal Engine',
+    detail: 'Ich modelliere und texturiere Objekte für Echtzeitumgebungen. Mit der Beleuchtung arbeite ich Oberflächen und kleine Gebrauchsspuren heraus.',
+    link: ['London Street ansehen', '#london-street-ue5'],
   },
   {
-    type: 'education',
-    year: '2019',
-    title: 'Abitur',
-    company: 'Gymnasium',
-    description: 'Allgemeine Hochschulreife',
+    title: 'Grafikdesign', place: 'Illustrator, Photoshop, Figma, Canva',
+    detail: 'Ich entwerfe Logos und Verpackungen und zeige mit 3D-Modellen, wie das fertige Produkt aussehen kann.',
+    link: ['Pfanner Blueberry ansehen', '#pfanner-iced-tea'],
+  },
+  {
+    title: 'Fotografie', place: 'Architektur, Landschaft und Street Photography',
+    detail: 'Beim Fotografieren achte ich besonders auf Licht, Perspektive und die Linien, die den Blick durch ein Bild führen.',
+    link: ['Zur Fotografie', '#photography'],
+  },
+  {
+    title: 'Entwicklung', place: 'React, Three.js, WebGL, GLSL',
+    detail: 'Im Browser mache ich 3D-Modelle interaktiv. Die Londoner Telefonzelle lässt sich direkt auf der Seite von allen Seiten betrachten.',
+    link: ['Zum 3D-Modell', '#london-telephone-box'],
   },
 ];
+
+const sections = ['Beruf', 'Ausbildung', 'Skills', 'Persönlich'];
+const documents = [
+  ['Lebenslauf', '/assets/Lebenslauf.pdf'],
+  ['Arbeitszeugnis', '/assets/Arbeitszeugnis_Leon Kaltenschnee_signed (3).pdf'],
+];
+
+function Timeline({ entries }: { entries: Entry[] }) {
+  const [selected, setSelected] = useState<number | null>(0);
+  const id = useId();
+  return (
+    <ol className="career">
+      {entries.map(({ date, title, place, detail, link }, index) => {
+        const open = selected === index;
+        return (
+          <li key={title}>
+            <button type="button" aria-expanded={open} aria-controls={id + index}
+              onClick={() => setSelected(open ? null : index)}>
+              <span>
+                {date && <small>{date}</small>}
+                <strong>{title}</strong>
+                <span>{place}</span>
+              </span>
+              {open ? <Minus size={19} /> : <Plus size={19} />}
+            </button>
+            <div className="career-detail" id={id + index} hidden={!open}>
+              <p>{detail}</p>
+              {link && <a href={link[1]}>{link[0]} <ArrowUpRight size={16} /></a>}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 export function About() {
+  const [section, setSection] = useState(0);
   return (
-    <section id="about" className="relative min-h-screen bg-black py-32 px-6">
-      <div className="relative max-w-7xl mx-auto">
-        {/* Haupttitel */}
-        <motion.h2
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16 text-center bg-gradient-to-r from-ice-200 via-ice-400 to-ice-200 bg-clip-text text-transparent"
-          style={{ fontSize: 'clamp(2.5rem, 6vw, 4rem)' }}
-        >
-          About Me
-        </motion.h2>
-
-        {/* Oberer Bereich: Bild und Skills nebeneinander */}
-        <div className="grid lg:grid-cols-2 gap-12 mb-20">
-
-          {/* Linke Seite - Bild */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative"
-          >
-            <div className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl aspect-square">
-              <img
-                src="https://lh3.googleusercontent.com/d/1huhghJ0Ir_2WaRhOTf7UGT7PKytntEnB"
-                alt="About Me"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-
-              {/* Floating badge */}
-              <div className="absolute bottom-6 left-6 px-4 py-2 rounded-full bg-ice-400/20 border border-ice-400/40 backdrop-blur-md">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-ice-400" />
-                  <span className="text-white text-sm">2+ Years Experience</span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Rechte Seite - Skills */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <h3 className="text-white mb-6">Skills & Expertise</h3>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {skills.map((skill, index) => (
-                <motion.div
-                  key={skill.category}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  whileHover={{ scale: 1.03, y: -5 }}
-                  className="group relative p-6 rounded-2xl bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 hover:border-ice-400/50 transition-all duration-300"
-                >
-                  {/* Icon */}
-                  <div className="w-12 h-12 rounded-xl bg-ice-400/10 border border-ice-400/20 flex items-center justify-center mb-4 group-hover:bg-ice-400/20 group-hover:border-ice-400/40 transition-all">
-                    <skill.icon size={24} className="text-ice-400" />
-                  </div>
-
-                  {/* Category */}
-                  <h4 className="text-white mb-3 group-hover:text-ice-400 transition-colors">
-                    {skill.category}
-                  </h4>
-
-                  {/* Skills List */}
-                  <ul className="space-y-2">
-                    {skill.items.map((item, idx) => (
-                      <li key={idx} className="flex items-center gap-2 text-white/70">
-                        <div className="w-1.5 h-1.5 rounded-full bg-ice-400/50" />
-                        <span className="text-sm">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Unterer Bereich: Text und Timeline nebeneinander */}
-        <div className="grid lg:grid-cols-2 gap-12">
-
-          {/* Linke Seite - Text */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="space-y-6"
-          >
-            <h3 className="text-white">Meine Geschichte</h3>
-
-            <p className="text-white/70">
-              Mein Name ist Leon Kaltenschnee, ich bin 23 Jahre alt und lebe in Hamburg.
-              Nach meinem Abitur, das ich 2019 abgeschlossen habe, habe ich meinen Bachelor of Arts in Game Art und 3D Animation am SAE Institut in Frankfurt erworben.
-              Während meines Studiums habe ich meine Leidenschaft für die Erstellung von 3D-Assets entdeckt.
-              Besonders die Liebe zu den kleinen Details – sei es bei der Texturierung oder dem Feinschliff von Modellen – hat mir gezeigt, wie wichtig Präzision und Ästhetik in der digitalen Kunst sind.
-            </p>
-
-            <p className="text-white/70">
-              Als 3D-Artist habe ich in verschiedenen Projekten wertvolle Erfahrungen gesammelt. Eine besonders prägende Zeit war mein Praktikum bei Rückwand24, wo ich an einer Vielzahl von Projekten beteiligt war. Dort konnte ich meine gestalterischen Fähigkeiten einbringen und Designs sowie Visualisierungen entwickeln, die auf die Wünsche der Kunden abgestimmt waren.
-            </p>
-
-            <p className="text-white/70">
-              Zuvor war ich als Produktdesigner und Entwickler bei BeerBaller tätig. In diesem Rahmen habe ich zwei innovative Produkte gestaltet und von der Idee bis zur Fertigstellung begleitet. Durch meine Mediationsausbildung während der Schulzeit habe ich gelernt, effektiv und lösungsorientiert im Team zu kommunizieren.
-            </p>
-
-            <p className="text-white/70">
-              In meiner Freizeit spiele ich seit meiner Kindheit Geige und fotografiere leidenschaftlich gerne. Ich bin fasziniert von Animationsfilmen und der kreativen Vielfalt im Gaming-Bereich, die meine Leidenschaft für immersive Erlebnisse wecken.
-            </p>
-          </motion.div>
-
-          {/* Rechte Seite - Timeline (Berufsweg & Bildungsweg) */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="space-y-8"
-          >
-            {/* Berufsweg */}
+    <section id="about" aria-labelledby="about-title">
+      <div className="resume wrap">
+        <div className="resume-profile">
+          <div className="resume-portrait">
+            <img src="/portfolio/portrait.webp" alt="Leon Kaltenschnee" width="1067" height="1600" loading="lazy" />
             <div>
-              <h3 className="text-white mb-6 flex items-center gap-2">
-                <Briefcase className="w-5 h-5 text-ice-400" />
-                Berufsweg
-              </h3>
-              <div className="space-y-6">
-                {careerPath.map((item, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="relative pl-8 border-l-2 border-ice-400/30"
-                  >
-                    {/* Timeline dot */}
-                    <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-ice-400 border-4 border-black" />
-
-                    <div className="pb-6">
-                      <span className="text-ice-400 text-sm">{item.year}</span>
-                      <h4 className="text-white mt-1">{item.title}</h4>
-                      <p className="text-white/60 text-sm mt-1">{item.company}</p>
-                      <p className="text-white/50 text-sm mt-2">{item.description}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+              <p><MapPin size={16} /> Hamburg, DE</p>
+              <h3>Leon<br /><span>Kaltenschnee.</span></h3>
             </div>
-
-            {/* Bildungsweg */}
-            <div>
-              <h3 className="text-white mb-6 flex items-center gap-2">
-                <GraduationCap className="w-5 h-5 text-ice-400" />
-                Bildungsweg
-              </h3>
-              <div className="space-y-6">
-                {educationPath.map((item, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="relative pl-8 border-l-2 border-ice-400/30"
-                  >
-                    {/* Timeline dot */}
-                    <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-ice-400 border-4 border-black" />
-
-                    <div className="pb-6">
-                      <span className="text-ice-400 text-sm">{item.year}</span>
-                      <h4 className="text-white mt-1">{item.title}</h4>
-                      <p className="text-white/60 text-sm mt-1">{item.company}</p>
-                      <p className="text-white/50 text-sm mt-2">{item.description}</p>
-                    </div>
-                  </motion.div>
-                ))}
+          </div>
+          <div className="resume-docs">
+            {documents.map(([title, url]) => (
+              <div key={url}>
+                <a href={url} target="_blank" rel="noopener noreferrer">{title} <small>PDF</small></a>
+                <a href={url} download aria-label={title + ' herunterladen'} title={title + ' herunterladen'}><ArrowDownToLine size={18} /></a>
               </div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* PDF Documents Grid */}
-        <div className="mt-32">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
-          >
-            <h3 className="text-3xl font-medium text-white mb-6">
-              Dokumente & Referenzen
-            </h3>
-            <p className="text-white/70 max-w-2xl mx-auto">
-              Lade hier meinen Lebenslauf und meine Arbeitszeugnisse herunter.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 max-w-5xl mx-auto">
-            {[
-              {
-                title: "Lebenslauf Download",
-                description: "Mein detaillierter Werdegang und meine Qualifikationen.",
-                pdfUrl: "/assets/Lebenslauf.pdf",
-              },
-              {
-                title: "Arbeitszeugnis Download",
-                description: "Meine bisherigen Referenzen und Arbeitszeugnisse.",
-                pdfUrl: "/assets/Arbeitszeugnis_Leon Kaltenschnee_signed (3).pdf",
-              }
-            ].map((doc, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-                className="group relative flex flex-col items-center p-6 rounded-3xl bg-zinc-900/50 border border-white/5 overflow-hidden backdrop-blur-sm transition-all duration-500 hover:scale-[1.02]"
-                style={{
-                  boxShadow: "0 10px 30px -10px rgba(0,0,0,0.5)"
-                }}
-              >
-                <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                  style={{
-                    background: 'radial-gradient(circle at center, rgba(100, 210, 255, 0.1) 0%, transparent 70%)',
-                  }}
-                />
-                <div
-                  className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                  style={{
-                    border: '1px solid rgba(100, 210, 255, 0.3)',
-                    boxShadow: 'inset 0 0 20px rgba(100, 210, 255, 0.1)',
-                  }}
-                />
-
-                <div className="relative w-full aspect-[3/4] max-w-[340px] bg-black/60 rounded-xl mb-6 flex flex-col items-center justify-center border border-white/10 group-hover:border-ice-400/30 transition-colors duration-300 overflow-hidden shadow-2xl">
-                  {/* PDF Preview */}
-                  <iframe
-                    src={`${doc.pdfUrl}#toolbar=0&navpanes=0&scrollbar=0`}
-                    className="w-full h-full border-none pointer-events-none"
-                    title={doc.title}
-                  />
-                  {/* Invisible overlay */}
-                  <div className="absolute inset-0 z-10" />
-
-                  <div className="absolute top-4 right-4 px-3 py-1 bg-red-500/20 text-red-400 text-xs font-bold rounded-md border border-red-500/20 flex items-center gap-1 z-20 backdrop-blur-md">
-                    <FileText size={12} />
-                    PDF
-                  </div>
-                </div>
-
-                <div className="text-center z-10 flex flex-col items-center w-full">
-                  <h4 className="text-xl text-white font-medium mb-2 group-hover:text-ice-200 transition-colors duration-300">{doc.title}</h4>
-                  <p className="text-white/50 text-sm max-w-[280px] mb-6 px-4">
-                    {doc.description}
-                  </p>
-
-                  <a
-                    href={doc.pdfUrl}
-                    download
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-ice-400/10 border border-ice-400/20 text-ice-400 hover:bg-ice-400 hover:text-black hover:scale-105 transition-all duration-300 font-medium text-sm shadow-[0_0_20px_rgba(100,210,255,0.1)] hover:shadow-[0_0_30px_rgba(100,210,255,0.4)]"
-                  >
-                    <Download size={16} />
-                    Herunterladen
-                  </a>
-                </div>
-              </motion.div>
             ))}
           </div>
         </div>
-
+        <div className="resume-body">
+          <h2 id="about-title">About <span>Me.</span></h2>
+          <p>Ich bin Leon, 3D Artist und Designer aus Hamburg. Ich gestalte Produkte und Räume, vom ersten Entwurf bis zur begehbaren 3D-Szene.</p>
+          <div className="resume-nav" role="group" aria-label="Lebenslauf">
+            {sections.map((label, index) => (
+              <button type="button" key={label} aria-pressed={section === index} aria-controls="resume-content"
+                onClick={() => setSection(index)}>{label}</button>
+            ))}
+          </div>
+          <div key={section} id="resume-content">
+            {section < 3 ? <Timeline entries={[experience, education, skills][section]} /> : (
+              <div className="personal">
+                <h3>Meine Geschichte</h3>
+                <p>Im Studium in Frankfurt habe ich entdeckt, wie viel mir das Gestalten von 3D-Objekten bedeutet. Mich interessieren besonders die kleinen Details. Wo ist der Lack am Türrahmen abgenutzt? Wie spiegelt sich das Straßenlicht auf dem nassen Pflaster?</p>
+                <p>Diese Beobachtungen nehme ich auch beim Fotografieren mit. In meiner Freizeit spiele ich Geige, seit ich ein Kind bin. Animationsfilme und die Welten in Videospielen inspirieren mich immer wieder zu eigenen Szenen.</p>
+                <a href="#contact">Kontakt aufnehmen <ArrowUpRight size={17} /></a>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );

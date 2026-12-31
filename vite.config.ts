@@ -55,7 +55,7 @@
       rollupOptions: {
         output: {
           manualChunks: {
-            'motion': ['motion/react'],
+            'three': ['three'],
           },
         },
       },

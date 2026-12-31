@@ -1,29 +1,51 @@
-import { LandingPage } from './LandingPage';
-import { Gallery3D } from './Gallery3D';
-import { FloatingMesh } from './FloatingMesh';
+import { ArrowDownRight, ArrowUpRight, Box, MapPin, Maximize, Mouse, UserRound } from 'lucide-react';
+import { Snowfall } from './Snowfall';
+import TurntableModel from './TurntableModel';
+import { booth } from '../projects';
 
-export function Hero() {
+interface Props {
+  interactive?: boolean;
+  onReady: (ready: boolean) => void;
+  onOpen: () => void;
+}
+
+export function Hero({ interactive, onReady, onOpen }: Props) {
   return (
-    <section id="home" className="relative bg-black">
-      {/* Landing Page mit Parallax */}
-      <LandingPage />
-
-      {/* Übergangsbereich - von Landing zu Gallery */}
-      <div className="relative bg-black">
-        {/* Floating 3D Mesh Background für Gallery */}
-        <FloatingMesh />
-
-        {/* Subtle noise texture overlay */}
-        <div 
-          className="absolute inset-0 opacity-[0.015] z-10 pointer-events-none"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' /%3E%3C/svg%3E")`,
-          }}
-        />
-
-        {/* 3D Gallery - Willkommen und Karten */}
-        <div className="relative w-full min-h-screen z-20">
-          <Gallery3D />
+    <section id="home">
+      <div className="hero">
+        <a className="wordmark" href="#home" aria-label="COLDVZN – Home">
+          <img src="/mark.svg" width="36" height="36" alt="" />COLDVZN
+        </a>
+        <Snowfall />
+        <div className="wrap hero-inner">
+          <div className="hero-copy">
+            <a className="profile-link" href="#about">
+              <span className="avatar"><img src="/portfolio/leon.webp" alt="" /></span>
+              <span>
+                <strong>Leon Kaltenschnee</strong>
+                <span className="location"><MapPin size={14} /> Hamburg, DE</span>
+              </span>
+            </a>
+            <h1>3D Artist<br /><span>&amp; Designer.</span></h1>
+            <p>3D-Visualisierung, Grafikdesign und Fotografie.</p>
+            <div className="hero-links">
+              <a href="#projects" className="pill primary">Projekte ansehen <ArrowDownRight size={19} /></a>
+              <a href="#about" className="pill"><UserRound size={17} /> Über mich</a>
+            </div>
+          </div>
+          <div className="hero-stage">
+            <TurntableModel onReady={onReady} />
+          </div>
+          <div className="hero-foot">
+            <a href="#projects" className="scroll-link micro"><Mouse size={21} strokeWidth={1.5} /> Scrollen</a>
+            <div className="model-caption">
+              <a href={'#' + booth.id}>
+                <Box size={19} strokeWidth={1.6} />{booth.title} <ArrowUpRight size={15} />
+              </a>
+              {interactive && <button type="button" className="icon-button" aria-label="3D-Modell vergrößern"
+                title="3D-Modell vergrößern" onClick={onOpen}><Maximize size={17} /></button>}
+            </div>
+          </div>
         </div>
       </div>
     </section>

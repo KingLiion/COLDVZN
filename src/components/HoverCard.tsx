@@ -3,7 +3,7 @@ import { ReactNode, useState } from 'react';
 
 interface HoverCardProps {
   children: ReactNode;
-  onClick?: () => void;
+  href: string;
   className?: string;
   whileHoverScale?: number;
   whileHoverY?: number;
@@ -11,7 +11,7 @@ interface HoverCardProps {
 
 export function HoverCard({ 
   children, 
-  onClick, 
+  href,
   className = '', 
   whileHoverScale = 1.03,
   whileHoverY = -8 
@@ -19,11 +19,11 @@ export function HoverCard({
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <motion.div
+    <motion.a
       whileHover={{ scale: whileHoverScale, y: whileHoverY }}
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
-      onClick={onClick}
+      href={href}
       className={`relative electric-border ${className}`}
       style={{ contain: 'layout' }}
     >
@@ -49,10 +49,10 @@ export function HoverCard({
                   0 0 40px rgba(30, 200, 255, 0.2)
                 `
               : 'none',
-            opacity: isHovered ? 0.15 : 1,
+            opacity: isHovered ? 0.045 : 1,
           }}
         />
       </div>
-    </motion.div>
+    </motion.a>
   );
 }
